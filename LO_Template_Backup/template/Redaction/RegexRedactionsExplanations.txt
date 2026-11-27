@@ -1,0 +1,134 @@
+Redaction RegExes
+
+Format:
+  RegexName
+  RegexAsRawString (NOT safe to directly encapsulate in string due to lack of C/C++/Python/... escape characters, but IS safe to put directly into LO Draw's `Redact` feature)
+  CommentsAboutQualityOf_RegexAsRawString
+
+
+
+
+HumanName:
+(?i:Abraham)
+// Matches "Abraham", "abraham", "aBrAhAm"
+// Does NOT match "abr aham",  "ABRAHA M",  "ABR-AHAM"
+
+ID#:
+100020003
+// Matches the inner part (i.e., excluding the outermost 2 chars) of "A91000200030Z"
+
+
+SSN:
+(?i:[0-9x]{3}-?[0-9x]{2}-?[0-9x]{4})
+// Matches "123-45-6789", "123456789", "XX3-45x789"
+// WARNING: THIS WILL ALSO REDACT ANY & ALL LEGITIMATE 9-DIGIT NUMBERS.
+
+(?i:[0-9x-]{3}\s*-?\s*[0-9x-]{2}\s*-?\s*[0-9x-]{4})
+// Matches "123-45-6789", "123456789", "XX3-45x789", "---4567-9", "----45-67-9", "---------", "----------", "-----------",  "--- - -- - ----"
+// WARNING: THIS WILL ALSO REDACT ALL LEGITIMATE 9-DIGIT NUMBERS.
+
+(?i:[0-9x-]{3}\s*-\s*[0-9x-]{2}\s*-\s*[0-9x-]{4})
+// Matches "123-45-6789", "XX3-45-x789", "--3-45-Xx89", "123 - 45 - 6789",  "--- - -- - ----"
+// Does NOT match "123456789", meaning this is PERFECT for not redacting plain ole numbers.
+
+
+
+
+
+ManyFalsePositives-CityState_ButIsNotFayetteville(onlySafeForAscii)-(WayTooGeneral-DoNotUseThis)
+
+(?:[a-zA-Z-]{0,15}[^Ff]?[^Aa]?[^Yy]?[^Ee]?[^Tt]?[^Tt]?[^Ee]?[^Vv]?[^Ii]?[^Ll]?[^Ll]?[^Ee]?),? ?[A-Z]{2}
+// FAILS (some cities that happen to share/have-in-common any letter inside "Fayetteville" at the same index will undesirably be rejected.
+
+(?:?![Ff][Aa][Yy][Ee][Tt][Tt][Ee][Vv][Ii][Ll][Ll][Ee]),? ?[A-Z]{2}
+// FAILS (redacted/matched city's name must have exact same length as "Fayetteville"'s #chars)
+
+(\b(?!(?i:Fayetteville))[a-zA-Z-]+(?:\s*\b(?!(?i:Fayetteville))[a-zA-Z-]+){0,2})\s*,?\s*([A-Z]{2})
+// WORKS, BUT TOO MANY FALSE POSITIVES, ironically like the tested strings "FAILS" and "WORKS".
+// NOTE:  REPLACING "\s*,?\s*([A-Z]{2})"  WITH  "\s*,?\s+([A-Z]{2})" MAY *SEEM* TO WORK PERFECTLY FINE, BUT THE LATTER ENFORCES ALWAYS HAVING A SPACE, REGARDLESS OF THE PRESENCE OF A COMMA, WHICH IS NOT RESILIENT/ROBUST.
+
+(\b(?!(?i:Fayetteville))[a-zA-Z-]+(?:\s*\b(?!(?i:Fayetteville))[a-zA-Z-]+){0,2})\s*[,\s]\s*(\b(?!OF|IS|IT|NO|ON|WE|BE|AN)[A-Z]{2}\b)
+// WORKS WELL.
+// Matches "Alaska, AK" and "Robertson, MN" and "Grand Avenue, NY", but not "FaYetteville, NC".
+// WARNING:  Also matches the sentence "I spoke to ME" and "He did say AS": (the last two letters are #1) both capitalized and #2) not in the blacklist of bigrams that are simultaneously both a state abbreviation and an English word)
+// Resource for finding all 2-letter USA State abbreviations:  https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/appendix_a.html
+
+
+
+
+ManyFalsePositives-CityState(Zip12)?_ButIsNotFayetteville(onlySafeForAscii)-(WayTooGeneral-DoNotUseThis)
+(\b(?!(?i:Fayetteville))[a-zA-Z-]+(?:\s*(?!(?i:Fayetteville))[a-zA-Z-]+){0,2})\s*,?\s*((?!OF|IS|IT|NO|ON|WE|BE|AN)[A-Z]{2})(?:\s*,?\s*(12[0-9]{3})\s*[-,]?\s*([0-9]*))?
+// Matches "Alaska, AK" and "Robertson, MN" and "Grand Avenue, NY", but not "FaYetteville, NC".
+// Matches "Alaska, AK, 12999" and "Robertson, MN, 12999", but not "FaYetteville, NC, 12999"
+// WORKS, BUT TOO MANY FALSE POSITIVES LIKE "Student ID" (ID=="Idaho", not just "identifier", so "ID" can't be blacklisted without simultaneously making the city in Idaho NOT get redacted correctly)
+
+
+
+CityState(Zip12)_ButIsNotFayetteville(onlySafeForAscii)
+(\b(?!(?i:Fayetteville))[a-zA-Z-]+(?:\s*(?!(?i:Fayetteville))[a-zA-Z-]+){0,2})\s*,?\s*((?!OF|IS|IT|NO|ON|WE|BE|AN)[A-Z]{2})\s*,?\s*(12[0-9]{3})\s*-?\s*([0-9]*)
+// Matches "Alaska, AK, 12999" and "Robertson, MN, 12999", but not "FaYetteville, NC, 12999"
+
+
+
+
+ManyFalsePositives-Zipcode-(WayTooGeneral-DoNotUseThis)
+([0-9]{5})\s*[-,]?\s*(([0-9]+)?)
+// Works universally, but will cause a BUNCH of False Positives due to it just looking for five contiguous digits. AVOID THIS, and use something specific instead.
+
+Zipcode(87XXX(-XX...)?)
+(87[0-9]{3})\s*[-,]?\s*(([0-9]+)?)
+// Matches "87345", "87999", "87000 - 1234567890123"
+
+
+
+Mailing Address
+(?i:P\.?O\.?\s*Box)\s*[0-9,]{0,9}
+// Matches "p.o.	BoX    987654321",   "PO Box 1,234,567",   "PO Box 1,2,3,456",   "PO Box 123456,78"
+
+
+
+Month(Jan)
+((?i:Jan[a-z]{0,7}))
+// Matches "Jan",  "January",  "Janurrrary"
+// WARNING: Matches "Janice",  "Janet",  "Janine"
+// Does NOT match "February",  "Febyouary",  "Martch", "Apreel", "Mayteenth" (to be 100% clear, this is not a real month), "Juneteenth" (is a day's colloquial name and is not a month)
+
+
+Month
+((?i:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,7}))
+// Matches "Jan",  "January",  "Janurrrary",  "February",  "Febyouary",  "Martch", "Apreel", "Mayteenth" (to be 100% clear, this is not a real month), "Juneteenth" (is a day's colloquial name and is not a month)
+// WARNING: Matches "Janice",  "Janet",  "Janine",  "Mark",  "Marty",  "Martimer",  "April" (human name),  "may" (the *very* common English word that means 'possibly'),  "Mayo" (clinic, food),  "Mayonnaise",  "Mayor",  "Mayoral",  "Juniper",  "Junior",  "Julius",  "Augustus",  "Augustine",  "Sepal",  "Septal",  "Octavius",  "Octal",  "Octenary",  "Octopus",  "Octoid",  "Novel",  "Novella",  "Noveau",  "Decimal",  "Deck",  "Decked",  "Decrease",  "Decreased",  "Decreasing",  "Decrement",  "Decremente"d,  "Decrementi"ng
+
+
+Month, Day
+((?i:\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,7}\b))\s*,?\s*(\b[0-3]?[0-9](?i:st|nd|rd|th)?\b)
+// Matches  "Febyouary 00th",  "Mar 0",  "Apr 31",  "OcTOber    ,	31st"
+// Does NOT match  "Janurrrary", "Feb" (both are because there's no numerical day of the month afterward, like "31"), nor "0", "00", "31"
+
+
+Month(, Day)?
+((?i:\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,7}\b))(?:\s*,?\s*(\b[0-3]?[0-9](?i:st|nd|rd|th)?\b)?)
+// Matches "Janurrrary",  "Febyouary 00th",  "Mar 0",  "Apr 31",  "OcTOber    ,	31st"
+// WARNING:  Has exact same problems (and more) that matching just the Month has.
+
+
+
+
+Month(, Day)?(, Year)?
+
+PlainRegex:
+((?i:\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,7}\b))(?:\s*,?\s*(\b[0-3]?[0-9](?i:st|nd|rd|th)?\b))?(?:\s*,?\s*(\b19[0-9]{2}|20[0-9]{2}\b)?)
+
+SameRegexButEncoded/EscapedIntoString
+"((?i:\\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,7}\\b))(?:\\s*,?\\s*(\\b[0-3]?[0-9](?i:st|nd|rd|th)?\\b))?(?:\\s*,?\\s*(\\b19[0-9]{2}|20[0-9]{2}\\b)?)"
+
+// Matches "Jan 1st 2009",  "OcTOberrrz    ,	31th	 ,1900",       "Janurrrary",  "Febyouary 00th",  "Mar 0",  "Apr 31",  "June 1999"
+// WARNING:  Has exact same problems (and more) that matching just the Month has.
+
+
+
+
+Month, Day, Year
+((?i:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,7}))\s*,?\s*([0-3]?[0-9](?i:st|nd|rd|th)?)\s*,?\s*(19[0-9]{2}|20[0-9]{2})
+// Matches "Jan 1st 2009",  "OcTOberrrz    ,	31th	 ,1900"
+// Does NOT match "Janurrrary",  "Febyouary 00th",  "Mar 0",  "Apr 31",  "June 1999"

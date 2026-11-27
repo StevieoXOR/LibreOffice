@@ -1,0 +1,124 @@
+{
+    "RedactionTargets": [
+        {
+            "sName": "README: AFTER LOADING THIS LIST, DELETE ALL ENTRIES THAT YOU DO *NOT* WANT TO BE REDACTED",
+            "eType": "1",
+            "sContent": "z{9999}",
+            "bWholeWords": "true",
+            "bCaseSensitive": "true",
+            "nID": "0"
+        },
+        {
+            "sName": "Month",
+            "eType": "1",
+            "sContent": "((?i:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,7}))",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "Month(Oct), Day",
+            "eType": "1",
+            "sContent": "\\b(?i:Oct[a-z]{0,7}),?\\s*[0-3]?[0-9](?i:(?:st|nd|rd|th))?\\b",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "Month(Oct), Day, Year",
+            "eType": "1",
+            "sContent": "\\b(?i:Oct[a-z]{0,7})\\s*,?\\s*[0-3]?[0-9](?i:(?:st|nd|rd|th))?\\s*,?\\s*(?:19[0-9]{2}|20[0-9]{2})?\\b",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "Month(, Day)?",
+            "eType": "1",
+            "sContent": "((?i:\\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,7}\\b))(?:\\s*,?\\s*(\\b[0-3]?[0-9](?i:st|nd|rd|th)?\\b)?)",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "Month(, Day)?(, Year)?",
+            "eType": "1",
+            "sContent": "((?i:\\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,7}\\b))(?:\\s*,?\\s*(\\b[0-3]?[0-9](?i:st|nd|rd|th)?\\b))?(?:\\s*,?\\s*(\\b19[0-9]{2}|20[0-9]{2}\\b)?)",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "SSN",
+            "eType": "1",
+            "sContent": "(?i:[0-9x-]{3}\\s*-\\s*[0-9x-]{2}\\s*-\\s*[0-9x-]{4})",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "Mailing Address",
+            "eType": "1",
+            "sContent": "(?i:P\\.?O\\.?\\s*Box)\\s*[0-9]{0,7}",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "ManyFalsePositives-Zipcode-(WayTooGeneral-DoNotUseThis)",
+            "eType": "1",
+            "sContent": "([0-9]{5})\\s*[-,]?\\s*(([0-9]+)?)",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "Zipcode(12XXX(-XX...)?)",
+            "eType": "1",
+            "sContent": "(12[0-9]{3})\\s*[-,]?\\s*(([0-9]+)?)",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "ManyFalsePositives-CityState_ButIsNotFaye(onlySafeForAscii)-(WayTooGeneral-DoNotUseThis)",
+            "eType": "1",
+            "sContent": "(\\b(?!(?i:Fayetteville))[a-zA-Z-]+(?:\\s*\\b(?!(?i:Fayetteville))[a-zA-Z-]+){0,2})\\s*[,\\s]\\s*(\\b(?!OF|IS|IT|NO|ON|WE|BE|AN)[A-Z]{2}\\b)",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "ManyFalsePositives-CityState(Zip12)?_ButIsNotFaye(onlySafeForAscii)-(WayTooGeneral-DoNotUseThis)",
+            "eType": "1",
+            "sContent": "(\\b(?!(?i:Fayetteville))[a-zA-Z-]+(?:\\s*(?!(?i:Fayetteville))[a-zA-Z-]+){0,2})\\s*,?\\s*((?!OF|IS|IT|NO|ON|WE|BE|AN)[A-Z]{2})(?:\\s*,?\\s*(12[0-9]{3})\\s*[-,]?\\s*([0-9]*))?",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "CityState(Zip12)_ButIsNotFaye(onlySafeForAscii)",
+            "eType": "1",
+            "sContent": "(\\b(?!(?i:Fayetteville))[a-zA-Z-]+(?:\\s*(?!(?i:Fayetteville))[a-zA-Z-]+){0,2})\\s*,?\\s*((?!OF|IS|IT|NO|ON|WE|BE|AN)[A-Z]{2})\\s*,?\\s*(12[0-9]{3})\\s*-?\\s*([0-9]*)",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "ID#",
+            "eType": "0",
+            "sContent": "100020003",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        },
+        {
+            "sName": "HumanName",
+            "eType": "1",
+            "sContent": "(?i:Abraham)",
+            "bWholeWords": "false",
+            "bCaseSensitive": "false",
+            "nID": "0"
+        }
+    ]
+}
