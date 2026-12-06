@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE toolbar:toolbar PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "toolbar.dtd">
 <toolbar:toolbar xmlns:toolbar="http://openoffice.org/2001/toolbar" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <toolbar:toolbaritem xlink:href=".uno:CloseDoc" toolbar:text="Close&amp;Goto_LO_Hub"/>
  <toolbar:toolbaritem xlink:href=".uno:OpenUrl" toolbar:visible="false"/>
+ <toolbar:toolbaritem xlink:href=".uno:OptionsSecurityDialog" toolbar:text="SecurityOpts"/>
  <toolbar:toolbaritem xlink:href=".uno:ReadOnlyDoc" toolbar:visible="false"/>
  <toolbar:toolbaritem xlink:href=".uno:EditDoc" toolbar:visible="false"/>
  <toolbar:toolbaritem xlink:href=".uno:ChangeTheme" toolbar:visible="false"/>
- <toolbar:toolbaritem xlink:href=".uno:RecentFileList"/>
+ <toolbar:toolbaritem xlink:href=".uno:RecentFileList" toolbar:visible="false"/>
  <toolbar:toolbaritem xlink:href=".uno:SetDocumentProperties"/>
  <toolbar:toolbaritem xlink:href=".uno:VersionDialog"/>
  <toolbar:toolbarseparator/>
@@ -42,6 +44,7 @@
  <toolbar:toolbaritem xlink:href=".uno:Undo"/>
  <toolbar:toolbaritem xlink:href=".uno:Redo"/>
  <toolbar:toolbarseparator/>
+ <toolbar:toolbaritem xlink:href=".uno:InsertDoc"/>
  <toolbar:toolbaritem xlink:href="vnd.sun.star.script:Standard.Module1.ListAvailableShortcuts?language=Basic&amp;location=application" toolbar:text="ListMathShortcuts"/>
  <toolbar:toolbaritem xlink:href=".uno:InsertObjectStarMath" toolbar:text="Insert Equation"/>
  <toolbar:toolbaritem xlink:href=".uno:CharmapControl"/>
@@ -52,7 +55,7 @@
  <toolbar:toolbaritem xlink:href=".uno:InsertGraphic"/>
  <toolbar:toolbarseparator/>
  <toolbar:toolbaritem xlink:href=".uno:SearchDialog"/>
- <toolbar:toolbaritem xlink:href=".uno:Navigator"/>
+ <toolbar:toolbaritem xlink:href=".uno:Navigator" toolbar:visible="false"/>
  <toolbar:toolbaritem xlink:href=".uno:SpellingAndGrammarDialog" toolbar:visible="false"/>
  <toolbar:toolbaritem xlink:href=".uno:SpellOnline" toolbar:visible="false"/>
  <toolbar:toolbaritem xlink:href=".uno:ControlCodes"/>
@@ -60,7 +63,8 @@
  <toolbar:toolbaritem xlink:href=".uno:DrawText"/>
  <toolbar:toolbaritem xlink:href=".uno:VerticalText" toolbar:visible="false"/>
  <toolbar:toolbarseparator/>
- <toolbar:toolbaritem xlink:href=".uno:Line"/>
+ <toolbar:toolbarseparator/>
+ <toolbar:toolbaritem xlink:href=".uno:Line" toolbar:visible="false"/>
  <toolbar:toolbaritem xlink:href=".uno:BasicShapes"/>
  <toolbar:toolbaritem xlink:href=".uno:InsertDraw"/>
  <toolbar:toolbarseparator/>
@@ -86,5 +90,6 @@
  <toolbar:toolbaritem xlink:href=".uno:Zoom" toolbar:visible="false"/>
  <toolbar:toolbarseparator/>
  <toolbar:toolbaritem xlink:href=".uno:HelpIndex" toolbar:visible="false"/>
- <toolbar:toolbaritem xlink:href=".uno:ExtendedHelp" toolbar:visible="false"/>
+ <toolbar:toolbaritem xlink:href=".uno:ExtendedHelp"/>
+ <toolbar:toolbaritem xlink:href=".uno:TipOfTheDay"/>
 </toolbar:toolbar>

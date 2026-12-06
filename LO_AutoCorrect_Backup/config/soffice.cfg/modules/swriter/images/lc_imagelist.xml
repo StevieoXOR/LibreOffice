@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE image:imagecontainer PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "image.dtd">
+<image:imagescontainer xmlns:image="http://openoffice.org/2001/image" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <image:images xlink:type="simple" xlink:href="Bitmaps/lc_userimages.png">
+  <image:entry image:bitmap-index="0" image:command=".uno:CloseDoc"/>
+  <image:entry image:bitmap-index="1" image:command=".uno:OptionsSecurityDialog"/>
+ </image:images>
+</image:imagescontainer>

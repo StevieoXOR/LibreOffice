@@ -3,8 +3,8 @@
 <menu:menubar xmlns:menu="http://openoffice.org/2001/menu" menu:id="menubar">
  <menu:menu menu:id=".uno:PickList">
   <menu:menupopup>
-   <menu:menuitem menu:id=".uno:AddDirect"/>
    <menu:menuitem menu:id=".uno:RecentFileList"/>
+   <menu:menuitem menu:id=".uno:AddDirect"/>
    <menu:menuitem menu:id=".uno:OpenFromWriter"/>
    <menu:menuitem menu:id=".uno:OpenRemote" menu:style="text"/>
    <menu:menuitem menu:id=".uno:CloseDoc"/>
@@ -163,6 +163,10 @@
  </menu:menu>
  <menu:menu menu:id=".uno:ViewMenu">
   <menu:menupopup>
+   <menu:menuitem menu:id=".uno:UIPicker" menu:style="text"/>
+   <menu:menuitem menu:id=".uno:AvailableToolbars" menu:style="text"/>
+   <menu:menuitem menu:id=".uno:StatusBarVisible" menu:style="text"/>
+   <menu:menuseparator/>
    <menu:menuitem menu:id=".uno:PrintLayout" menu:style="radio"/>
    <menu:menuitem menu:id=".uno:BrowseView" menu:style="radio"/>
    <menu:menu menu:id=".uno:PagesLayout">
@@ -172,10 +176,6 @@
      <menu:menuitem menu:id=".uno:BookView" menu:style="radio"/>
     </menu:menupopup>
    </menu:menu>
-   <menu:menuseparator/>
-   <menu:menuitem menu:id=".uno:UIPicker" menu:style="text"/>
-   <menu:menuitem menu:id=".uno:AvailableToolbars" menu:style="text"/>
-   <menu:menuitem menu:id=".uno:StatusBarVisible" menu:style="text"/>
    <menu:menuseparator/>
    <menu:menu menu:id=".uno:RulerMenu">
     <menu:menupopup>
@@ -236,30 +236,26 @@
  </menu:menu>
  <menu:menu menu:id=".uno:InsertMenu">
   <menu:menupopup>
-   <menu:menuitem menu:id=".uno:InsertPagebreak"/>
-   <menu:menu menu:id=".uno:BreaksMenu">
+   <menu:menu menu:id=".uno:FormattingMarkMenu">
     <menu:menupopup>
-     <menu:menuitem menu:id=".uno:InsertLinebreak"/>
-     <menu:menuitem menu:id=".uno:InsertColumnBreak"/>
-     <menu:menuseparator/>
-     <menu:menuitem menu:id=".uno:InsertBreak"/>
+     <menu:menuitem menu:id=".uno:InsertNonBreakingSpace" menu:style="text"/>
+     <menu:menuitem menu:id=".uno:InsertHardHyphen" menu:style="text"/>
+     <menu:menuitem menu:id=".uno:InsertSoftHyphen" menu:style="text"/>
+     <menu:menuitem menu:id=".uno:InsertNarrowNobreakSpace" menu:style="text"/>
+     <menu:menuitem menu:id=".uno:InsertZWSP" menu:style="text"/>
+     <menu:menuitem menu:id=".uno:InsertWJ" menu:style="text"/>
+     <menu:menuitem menu:id=".uno:InsertLRM" menu:style="text"/>
+     <menu:menuitem menu:id=".uno:InsertRLM" menu:style="text"/>
     </menu:menupopup>
    </menu:menu>
+   <menu:menuitem menu:id=".uno:InsertSymbol"/>
+   <menu:menuseparator/>
+   <menu:menuitem menu:id=".uno:InsertDoc" menu:style="text"/>
+   <menu:menuitem menu:id=".uno:DrawText"/>
+   <menu:menuitem menu:id=".uno:InsertSection" menu:style="text"/>
    <menu:menuseparator/>
    <menu:menuitem menu:id=".uno:InsertGraphic"/>
    <menu:menuitem menu:id=".uno:InsertObjectChart"/>
-   <menu:menu menu:id=".uno:GraphicMenu">
-    <menu:menupopup>
-     <menu:menuitem menu:id=".uno:Gallery"/>
-     <menu:menu menu:id=".uno:Scan">
-      <menu:menupopup>
-       <menu:menuitem menu:id=".uno:TwainSelect" menu:style="text"/>
-       <menu:menuitem menu:id=".uno:TwainTransfer"/>
-      </menu:menupopup>
-     </menu:menu>
-     <menu:menuitem menu:id=".uno:InsertAVMedia"/>
-    </menu:menupopup>
-   </menu:menu>
    <menu:menu menu:id=".uno:ObjectMenu">
     <menu:menupopup>
      <menu:menuitem menu:id=".uno:InsertObjectStarMath"/>
@@ -290,12 +286,31 @@
      <menu:menuitem menu:id=".uno:FlowChartShapes"/>
     </menu:menupopup>
    </menu:menu>
+   <menu:menu menu:id=".uno:GraphicMenu">
+    <menu:menupopup>
+     <menu:menuitem menu:id=".uno:Gallery"/>
+     <menu:menu menu:id=".uno:Scan">
+      <menu:menupopup>
+       <menu:menuitem menu:id=".uno:TwainSelect" menu:style="text"/>
+       <menu:menuitem menu:id=".uno:TwainTransfer"/>
+      </menu:menupopup>
+     </menu:menu>
+     <menu:menuitem menu:id=".uno:InsertAVMedia"/>
+    </menu:menupopup>
+   </menu:menu>
    <menu:menuseparator/>
-   <menu:menuitem menu:id=".uno:InsertSection" menu:style="text"/>
-   <menu:menuitem menu:id=".uno:InsertDoc" menu:style="text"/>
+   <menu:menuitem menu:id=".uno:InsertPagebreak"/>
+   <menu:menu menu:id=".uno:BreaksMenu">
+    <menu:menupopup>
+     <menu:menuitem menu:id=".uno:InsertLinebreak"/>
+     <menu:menuitem menu:id=".uno:InsertColumnBreak"/>
+     <menu:menuseparator/>
+     <menu:menuitem menu:id=".uno:InsertBreak"/>
+    </menu:menupopup>
+   </menu:menu>
    <menu:menuseparator/>
-   <menu:menuitem menu:id=".uno:DrawText"/>
    <menu:menuitem menu:id=".uno:InsertAnnotation"/>
+   <menu:menuseparator/>
    <menu:menu menu:id=".uno:InsertFrameMenu">
     <menu:menupopup>
      <menu:menuitem menu:id=".uno:InsertFrameInteract"/>
@@ -306,30 +321,10 @@
    <menu:menuitem menu:id=".uno:InsertCaptionDialog" menu:style="text"/>
    <menu:menuseparator/>
    <menu:menuitem menu:id=".uno:HyperlinkDialog"/>
+   <menu:menuitem menu:id=".uno:InsertEnvelope" menu:style="text"/>
+   <menu:menuseparator/>
    <menu:menuitem menu:id=".uno:InsertBookmark" menu:style="text"/>
    <menu:menuitem menu:id=".uno:InsertReferenceField" menu:style="text"/>
-   <menu:menuseparator/>
-   <menu:menuitem menu:id=".uno:InsertSymbol"/>
-   <menu:menu menu:id=".uno:FormattingMarkMenu">
-    <menu:menupopup>
-     <menu:menuitem menu:id=".uno:InsertNonBreakingSpace" menu:style="text"/>
-     <menu:menuitem menu:id=".uno:InsertHardHyphen" menu:style="text"/>
-     <menu:menuitem menu:id=".uno:InsertSoftHyphen" menu:style="text"/>
-     <menu:menuitem menu:id=".uno:InsertNarrowNobreakSpace" menu:style="text"/>
-     <menu:menuitem menu:id=".uno:InsertZWSP" menu:style="text"/>
-     <menu:menuitem menu:id=".uno:InsertWJ" menu:style="text"/>
-     <menu:menuitem menu:id=".uno:InsertLRM" menu:style="text"/>
-     <menu:menuitem menu:id=".uno:InsertRLM" menu:style="text"/>
-    </menu:menupopup>
-   </menu:menu>
-   <menu:menuseparator/>
-   <menu:menu menu:id=".uno:InsertFootnotesMenu">
-    <menu:menupopup>
-     <menu:menuitem menu:id=".uno:InsertFootnote"/>
-     <menu:menuitem menu:id=".uno:InsertEndnote"/>
-     <menu:menuitem menu:id=".uno:InsertFootnoteDialog"/>
-    </menu:menupopup>
-   </menu:menu>
    <menu:menu menu:id=".uno:IndexesMenu">
     <menu:menupopup>
      <menu:menuitem menu:id=".uno:InsertMultiIndex"/>
@@ -347,8 +342,14 @@
      <menu:menuitem menu:id=".uno:UseHeaderFooterMenu" menu:style="text"/>
     </menu:menupopup>
    </menu:menu>
+   <menu:menu menu:id=".uno:InsertFootnotesMenu">
+    <menu:menupopup>
+     <menu:menuitem menu:id=".uno:InsertFootnote"/>
+     <menu:menuitem menu:id=".uno:InsertEndnote"/>
+     <menu:menuitem menu:id=".uno:InsertFootnoteDialog"/>
+    </menu:menupopup>
+   </menu:menu>
    <menu:menuseparator/>
-   <menu:menuitem menu:id=".uno:InsertEnvelope" menu:style="text"/>
    <menu:menuitem menu:id=".uno:InsertSignatureLine" menu:style="text"/>
   </menu:menupopup>
  </menu:menu>
